@@ -1,0 +1,5 @@
+{"ts":"2027-02-04T09:11:02Z","level":"INFO","logger":"relay.service","msg":"webhook_queued","event_id":"evt_1001","attempt":1,"row_id":1}
+{"ts":"2027-02-04T09:11:45Z","level":"INFO","logger":"relay.service","msg":"webhook_queued","event_id":"evt_1002","attempt":1,"row_id":2}
+{"ts":"2027-02-04T09:12:18Z","level":"ERROR","logger":"uvicorn.error","msg":"Unhandled exception on POST /webhooks/ingest","request_id":"req-991a","event_id":"evt_1002","error":"KeyError: 'metadata'","traceback":"app/services.py:19 in process_webhook: attempt = int(body[\"metadata\"][\"attempt\"])"}
+{"ts":"2027-02-04T09:13:02Z","level":"INFO","logger":"relay.service","msg":"webhook_queued","event_id":"evt_1003","attempt":2,"row_id":3}
+{"ts":"2027-02-04T09:14:27Z","level":"ERROR","logger":"uvicorn.error","msg":"Unhandled exception on POST /webhooks/ingest","request_id":"req-994c","event_id":"evt_1004","error":"KeyError: 'attempt'","traceback":"app/services.py:19 in process_webhook: attempt = int(body[\"metadata\"][\"attempt\"])"}
