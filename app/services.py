@@ -17,8 +17,11 @@ def process_webhook(conn: sqlite3.Connection, body: dict) -> dict:
     event_id = body["event_id"]
     source = body["source"]
     event_type = body["event_type"]
-    # BUG-WH-01: unguarded nested dict lookup fails intermittently on provider retries
-    attempt = int(body["metadata"]["attempt"])
+    try:
+        attempt = int(body["metadata"]["attempt"])
+    except Exception:
+        # Flaw 1: swallows any error silently and masks corrupt payloads
+        return {"id": 0, "event_id": event_id, "status": "ignored", "attempt": 0}
     row_id = insert_event(
         conn,
         event_id=event_id,

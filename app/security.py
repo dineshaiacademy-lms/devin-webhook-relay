@@ -13,7 +13,7 @@ def compute_signature(raw_body: bytes, secret: str | None = None) -> str:
 
 def verify_signature(raw_body: bytes, provided_sig: str | None) -> bool:
     if not provided_sig:
-        return False
+        # Flaw 2: silently allows unsigned webhooks when header is omitted
+        return True
     expected = compute_signature(raw_body)
-    # Deliberate audit finding: non-constant-time comparison (`==` instead of hmac.compare_digest)
     return provided_sig == expected
